@@ -1,0 +1,25 @@
+{
+  "name": "List monitor find bar",
+  "description": "Adds a search input with up and down navigation arrows to list monitors on the stage to quickly find and jump to matching items.",
+  "credits": [
+    {
+      "name": "YourName"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["projects"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["projects"]
+    }
+  ],
+  "tags": ["editor", "projectPlayer"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
