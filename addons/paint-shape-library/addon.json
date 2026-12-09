@@ -1,0 +1,25 @@
+{
+  "name": "Paint editor shape library",
+  "description": "Adds a shape library button to the vector paint editor for triangles, stars, arrows, polygons, and more.",
+  "credits": [
+    {
+      "name": "itsdoodlecloud"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["projects"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["projects"]
+    }
+  ],
+  "tags": ["editor", "costumeEditor"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
