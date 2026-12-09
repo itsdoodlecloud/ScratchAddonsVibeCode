@@ -4,15 +4,12 @@ export default async function ({ addon }) {
   function getListFromMonitor(monitorEl) {
     const headerEl = monitorEl.querySelector('[class*="monitor_header_"]');
     if (!headerEl) return null;
-
     const fullTitle = headerEl.textContent.trim();
     for (const target of vm.runtime.targets) {
       for (const variable of Object.values(target.variables)) {
         if (variable.type !== "list") continue;
-        const expectedTitle = target.isStage ? variable.name : `${target.getName()}: ${variable.name}`;
-        if (expectedTitle === fullTitle) {
-          return variable.value;
-        }
+        const expected = target.isStage ? variable.name : `${target.getName()}: ${variable.name}`;
+        if (expected === fullTitle) return variable.value;
       }
     }
     return null;
@@ -20,34 +17,29 @@ export default async function ({ addon }) {
 
   function injectFindBar(monitorEl) {
     if (monitorEl.querySelector(".sa-list-find-bar")) return;
-
     const headerEl = monitorEl.querySelector('[class*="monitor_header_"]');
     const bodyEl = monitorEl.querySelector('[class*="monitor_list-body_"]');
     if (!headerEl || !bodyEl) return;
 
-    const bar = document.createElement("div");
-    bar.className = "sa-list-find-bar";
+    const bar = Object.assign(document.createElement("div"), { className: "sa-list-find-bar" });
     addon.tab.displayNoneWhileDisabled(bar);
 
-    const input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = "Find in list...";
-    input.className = "sa-list-find-input";
-
-    const countLabel = document.createElement("span");
-    countLabel.className = "sa-list-find-count";
-
-    const prevBtn = document.createElement("button");
-    prevBtn.type = "button";
-    prevBtn.className = "sa-list-find-btn";
-    prevBtn.textContent = "▲";
-    prevBtn.title = "Previous match";
-
-    const nextBtn = document.createElement("button");
-    nextBtn.type = "button";
-    nextBtn.className = "sa-list-find-btn";
-    nextBtn.textContent = "▼";
-    nextBtn.title = "Next match";
+    const input = Object.assign(document.createElement("input"), {
+      type: "text",
+      placeholder: "Find in list...",
+      className: "sa-list-find-input",
+    });
+    const countLabel = Object.assign(document.createElement("span"), { className: "sa-list-find-count" });
+    const prevBtn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: "sa-list-find-btn",
+      textContent: "▲",
+    });
+    const nextBtn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: "sa-list-find-btn",
+      textContent: "▼",
+    });
 
     bar.append(input, countLabel, prevBtn, nextBtn);
     headerEl.insertAdjacentElement("afterend", bar);
@@ -55,63 +47,43 @@ export default async function ({ addon }) {
     let matches = [];
     let currentMatchIdx = -1;
 
-    function scrollToMatch(matchArrayIndex) {
-      if (matches.length === 0) return;
-      currentMatchIdx = (matchArrayIndex + matches.length) % matches.length;
-      const listItemIndex = matches[currentMatchIdx];
-
+    function scrollToMatch(idx) {
+      if (!matches.length) return;
+      currentMatchIdx = (idx + matches.length) % matches.length;
+      const itemIdx = matches[currentMatchIdx];
       countLabel.textContent = `${currentMatchIdx + 1}/${matches.length}`;
 
-      const scrollContainer = bodyEl.querySelector('[class*="ReactVirtualized__Grid"]') || bodyEl;
-      scrollContainer.scrollTop = listItemIndex * 24;
+      const scroller = bodyEl.querySelector('[class*="ReactVirtualized__Grid"]') || bodyEl;
+      scroller.scrollTop = itemIdx * 24;
 
       requestAnimationFrame(() => {
-        monitorEl.querySelectorAll(".sa-list-match-highlight").forEach((el) => {
-          el.classList.remove("sa-list-match-highlight");
-        });
-
-        const indexLabels = monitorEl.querySelectorAll('[class*="monitor_list-index_"]');
-        for (const label of indexLabels) {
-          if (Number(label.textContent.trim()) === listItemIndex + 1) {
-            const row = label.closest('[class*="monitor_list-row_"]');
-            if (row) row.classList.add("sa-list-match-highlight");
+        monitorEl.querySelectorAll(".sa-list-match-highlight").forEach((el) => el.classList.remove("sa-list-match-highlight"));
+        for (const label of monitorEl.querySelectorAll('[class*="monitor_list-index_"]')) {
+          if (Number(label.textContent.trim()) === itemIdx + 1) {
+            label.closest('[class*="monitor_list-row_"]')?.classList.add("sa-list-match-highlight");
             break;
           }
         }
       });
     }
 
-    function runSearch() {
-      const query = input.value.toLowerCase();
+    input.addEventListener("input", () => {
+      const q = input.value.toLowerCase();
       matches = [];
       currentMatchIdx = -1;
-
-      monitorEl.querySelectorAll(".sa-list-match-highlight").forEach((el) => {
-        el.classList.remove("sa-list-match-highlight");
-      });
-
-      if (!query) {
+      monitorEl.querySelectorAll(".sa-list-match-highlight").forEach((el) => el.classList.remove("sa-list-match-highlight"));
+      if (!q) {
         countLabel.textContent = "";
         return;
       }
-
       const listData = getListFromMonitor(monitorEl);
       if (!listData) return;
-
-      listData.forEach((item, idx) => {
-        if (String(item).toLowerCase().includes(query)) {
-          matches.push(idx);
-        }
+      listData.forEach((item, i) => {
+        if (String(item).toLowerCase().includes(q)) matches.push(i);
       });
+      matches.length ? scrollToMatch(0) : (countLabel.textContent = "0/0");
+    });
 
-      if (matches.length > 0) {
-        scrollToMatch(0);
-      } else {
-        countLabel.textContent = "0/0";
-      }
-    }
-
-    input.addEventListener("input", runSearch);
     input.addEventListener("keydown", (e) => {
       e.stopPropagation();
       if (e.key === "Enter") {
@@ -119,32 +91,13 @@ export default async function ({ addon }) {
         scrollToMatch(e.shiftKey ? currentMatchIdx - 1 : currentMatchIdx + 1);
       }
     });
-
-    prevBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      scrollToMatch(currentMatchIdx - 1);
-    });
-
-    nextBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      scrollToMatch(currentMatchIdx + 1);
-    });
+    prevBtn.addEventListener("click", (e) => { e.stopPropagation(); scrollToMatch(currentMatchIdx - 1); });
+    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); scrollToMatch(currentMatchIdx + 1); });
   }
 
-  let scheduled = false;
-  const scan = () => {
-    scheduled = false;
-    if (addon.self.disabled) return;
-    document.querySelectorAll('[class*="monitor_list-monitor_"]').forEach(injectFindBar);
-  };
-
-  const observer = new MutationObserver(() => {
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(scan);
-    }
-  });
-
+  // Wait for stage container safely instead of document.body at document-start
+  const stageWrapper = await addon.tab.waitForElement('[class*="stage-wrapper_stage-wrapper_"], [class*="gui_stage-and-target-wrapper_"]');
+  const scan = () => document.querySelectorAll('[class*="monitor_list-monitor_"]').forEach(injectFindBar);
   scan();
-  observer.observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(scan).observe(stageWrapper, { childList: true, subtree: true });
 }
