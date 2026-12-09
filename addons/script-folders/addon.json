@@ -1,0 +1,25 @@
+{
+  "name": "Sprite script folders",
+  "description": "Organize scripts inside each sprite into named, color-coded folders.",
+  "credits": [
+    {
+      "name": "itsdoodlecloud"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["projects"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["projects"]
+    }
+  ],
+  "tags": ["editor", "codeEditor"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
