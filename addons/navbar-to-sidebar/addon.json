@@ -1,0 +1,43 @@
+{
+  "name": "Navbar to sidebar",
+  "description": "Smoothly converts Scratch's top navigation bar into a collapsible left sidebar.",
+  "credits": [
+    {
+      "name": "itsdoodlecloud"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["https://mit.edu*"],
+      "excludeMatches": ["projects"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["https://mit.edu*"],
+      "excludeMatches": ["projects"]
+    }
+  ],
+  "settings": [
+    {
+      "name": "Sidebar width (px)",
+      "id": "width",
+      "type": "integer",
+      "min": 160,
+      "max": 300,
+      "default": 210
+    },
+    {
+      "name": "Start collapsed",
+      "id": "startCollapsed",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "tags": ["theme", "community"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
