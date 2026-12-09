@@ -1,16 +1,12 @@
 export default async function ({ addon }) {
   const vm = addon.tab.traps.vm;
 
-  // Helper to fetch the underlying Scratch list array from a monitor DOM element
   function getListFromMonitor(monitorEl) {
     const headerEl = monitorEl.querySelector('[class*="monitor_header_"]');
     if (!headerEl) return null;
 
-    // Monitor headers are formatted either as "listName" (global) or "SpriteName: listName" (local)
     const fullTitle = headerEl.textContent.trim();
-    const targets = vm.runtime.targets;
-
-    for (const target of targets) {
+    for (const target of vm.runtime.targets) {
       for (const variable of Object.values(target.variables)) {
         if (variable.type !== "list") continue;
         const expectedTitle = target.isStage ? variable.name : `${target.getName()}: ${variable.name}`;
@@ -29,7 +25,6 @@ export default async function ({ addon }) {
     const bodyEl = monitorEl.querySelector('[class*="monitor_list-body_"]');
     if (!headerEl || !bodyEl) return;
 
-    // Create find bar UI
     const bar = document.createElement("div");
     bar.className = "sa-list-find-bar";
     addon.tab.displayNoneWhileDisabled(bar);
@@ -41,7 +36,6 @@ export default async function ({ addon }) {
 
     const countLabel = document.createElement("span");
     countLabel.className = "sa-list-find-count";
-    countLabel.textContent = "";
 
     const prevBtn = document.createElement("button");
     prevBtn.type = "button";
@@ -58,7 +52,6 @@ export default async function ({ addon }) {
     bar.append(input, countLabel, prevBtn, nextBtn);
     headerEl.insertAdjacentElement("afterend", bar);
 
-    // Search state
     let matches = [];
     let currentMatchIdx = -1;
 
@@ -69,12 +62,9 @@ export default async function ({ addon }) {
 
       countLabel.textContent = `${currentMatchIdx + 1}/${matches.length}`;
 
-      // Scratch virtualized list rows are 24px tall by default
       const scrollContainer = bodyEl.querySelector('[class*="ReactVirtualized__Grid"]') || bodyEl;
-      const rowHeight = 24;
-      scrollContainer.scrollTop = listItemIndex * rowHeight;
+      scrollContainer.scrollTop = listItemIndex * 24;
 
-      // Highlight visible matching input after virtual scroll updates
       requestAnimationFrame(() => {
         monitorEl.querySelectorAll(".sa-list-match-highlight").forEach((el) => {
           el.classList.remove("sa-list-match-highlight");
@@ -82,7 +72,6 @@ export default async function ({ addon }) {
 
         const indexLabels = monitorEl.querySelectorAll('[class*="monitor_list-index_"]');
         for (const label of indexLabels) {
-          // Scratch list indices are 1-based in the UI
           if (Number(label.textContent.trim()) === listItemIndex + 1) {
             const row = label.closest('[class*="monitor_list-row_"]');
             if (row) row.classList.add("sa-list-match-highlight");
@@ -122,10 +111,9 @@ export default async function ({ addon }) {
       }
     }
 
-    // Event listeners
     input.addEventListener("input", runSearch);
     input.addEventListener("keydown", (e) => {
-      e.stopPropagation(); // Prevent Scratch key-press blocks from triggering while typing
+      e.stopPropagation();
       if (e.key === "Enter") {
         e.preventDefault();
         scrollToMatch(e.shiftKey ? currentMatchIdx - 1 : currentMatchIdx + 1);
@@ -143,12 +131,20 @@ export default async function ({ addon }) {
     });
   }
 
-  // Watch for list monitors appearing on the stage
-  while (true) {
-    const monitorEl = await addon.tab.waitForElement('[class*="monitor_list-monitor_"]', {
-      markAsSeen: true,
-      reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly || state.scratchGui.mode.isPlayerOnly,
-    });
-    injectFindBar(monitorEl);
-  }
+  let scheduled = false;
+  const scan = () => {
+    scheduled = false;
+    if (addon.self.disabled) return;
+    document.querySelectorAll('[class*="monitor_list-monitor_"]').forEach(injectFindBar);
+  };
+
+  const observer = new MutationObserver(() => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(scan);
+    }
+  });
+
+  scan();
+  observer.observe(document.body, { childList: true, subtree: true });
 }
