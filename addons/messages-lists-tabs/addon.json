@@ -3,19 +3,19 @@
   "description": "Adds Messages and Lists tabs next to Code, Costumes, and Sounds to manage broadcast messages and lists.",
   "credits": [
     {
-      "name": "itsdoodlecloud"
+      "name": "YourName"
     }
   ],
   "userscripts": [
     {
       "url": "userscript.js",
-      "matches": ["projects"]
+      "matches": ["https://mit.edu*"]
     }
   ],
   "userstyles": [
     {
       "url": "userstyle.css",
-      "matches": ["projects"]
+      "matches": ["https://mit.edu*"]
     }
   ],
   "tags": ["editor"],
