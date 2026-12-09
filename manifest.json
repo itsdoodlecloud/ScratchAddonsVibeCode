@@ -12,9 +12,9 @@
   },
   "action": { "default_popup": "webpages/popup/index.html" },
   "icons": {
-    "16": "images/icon-blue-16.png",
-    "32": "images/icon-blue-32.png",
-    "1024": "images/icon-blue.png"
+    "16": "images/extension-icon.png",
+    "32": "images/extension-icon.png",
+    "1024": "images/extension-icon.png"
   },
   "content_scripts": [
     {
