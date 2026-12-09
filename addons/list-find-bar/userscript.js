@@ -95,7 +95,6 @@ export default async function ({ addon }) {
     nextBtn.addEventListener("click", (e) => { e.stopPropagation(); scrollToMatch(currentMatchIdx + 1); });
   }
 
-  // Wait for stage container safely instead of document.body at document-start
   const stageWrapper = await addon.tab.waitForElement('[class*="stage-wrapper_stage-wrapper_"], [class*="gui_stage-and-target-wrapper_"]');
   const scan = () => document.querySelectorAll('[class*="monitor_list-monitor_"]').forEach(injectFindBar);
   scan();
