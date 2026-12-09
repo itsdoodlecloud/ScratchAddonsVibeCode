@@ -1,9 +1,9 @@
 {
   "name": "List monitor find bar",
-  "description": "Adds a search input with up and down navigation arrows to list monitors on the stage to quickly find and jump to matching items.",
+  "description": "Adds a search input with up and down navigation arrows to list monitors on the stage.",
   "credits": [
     {
-      "name": "YourName"
+      "name": "itsdoodlecloud"
     }
   ],
   "userscripts": [
