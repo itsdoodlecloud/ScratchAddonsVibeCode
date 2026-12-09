@@ -1,5 +1,4 @@
 export default async function ({ addon }) {
-  // Preset SVG path definitions normalized inside a 100x100 viewBox
   const SHAPES = [
     { name: "Triangle", d: "M 50 8 L 94 88 L 6 88 Z" },
     { name: "Right Triangle", d: "M 12 10 L 90 88 L 12 88 Z" },
@@ -29,31 +28,24 @@ export default async function ({ addon }) {
   function insertShape(pathData) {
     const paper = getPaperScope();
     if (!paper?.project) return;
-
-    // Grab current fill & outline colors from Scratch's color swatches in the UI
     const swatches = document.querySelectorAll('[class*="color-button_color-button-swatch_"]');
-    const fillColor = swatches[0]?.style.backgroundColor || "#9966ff";
-    const strokeColor = swatches[1]?.style.backgroundColor || "#000000";
+    const fill = swatches[0]?.style.backgroundColor || "#9966ff";
+    const stroke = swatches[1]?.style.backgroundColor || "#000000";
 
     const path = new paper.Path(pathData);
-    path.fillColor = fillColor === "transparent" ? null : fillColor;
-    path.strokeColor = strokeColor === "transparent" ? null : strokeColor;
-    path.strokeWidth = strokeColor === "transparent" ? 0 : 2;
+    path.fillColor = fill === "transparent" ? null : fill;
+    path.strokeColor = stroke === "transparent" ? null : stroke;
+    path.strokeWidth = stroke === "transparent" ? 0 : 2;
     path.position = paper.view.center;
 
     paper.project.deselectAll();
     path.selected = true;
     paper.view.update();
-
-    // Trigger Scratch's undo snapshot & costume update
     paper.view.element?.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
   }
 
-  while (true) {
-    const toolbar = await addon.tab.waitForElement('[class*="paint-editor_mode-selector_"]', {
-      markAsSeen: true,
-    });
-
+  const attach = (toolbar) => {
+    if (toolbar.querySelector(".sa-shape-lib-wrap")) return;
     const container = Object.assign(document.createElement("div"), { className: "sa-shape-lib-wrap" });
     addon.tab.displayNoneWhileDisabled(container);
 
@@ -84,12 +76,17 @@ export default async function ({ addon }) {
       e.stopPropagation();
       popover.style.display = popover.style.display === "none" ? "grid" : "none";
     });
-
     document.addEventListener("click", (e) => {
       if (!container.contains(e.target)) popover.style.display = "none";
     });
 
     container.append(toggleBtn, popover);
     toolbar.appendChild(container);
-  }
+  };
+
+  const tabsContainer = await addon.tab.waitForElement('[class*="react-tabs_react-tabs_"]');
+  new MutationObserver(() => {
+    const toolbar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
+    if (toolbar) attach(toolbar);
+  }).observe(tabsContainer, { childList: true, subtree: true });
 }
