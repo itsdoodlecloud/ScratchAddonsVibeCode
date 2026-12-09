@@ -1,23 +1,9 @@
 {
   "name": "Messages and Lists editor tabs",
   "description": "Adds Messages and Lists tabs next to Code, Costumes, and Sounds to manage broadcast messages and lists.",
-  "credits": [
-    {
-      "name": "itsdoodlecloud"
-    }
-  ],
-  "userscripts": [
-    {
-      "url": "userscript.js",
-      "matches": ["https://mit.edu*"]
-    }
-  ],
-  "userstyles": [
-    {
-      "url": "userstyle.css",
-      "matches": ["https://mit.edu*"]
-    }
-  ],
+  "credits": [{ "name": "itsdoodlecloud" }],
+  "userscripts": [{ "url": "userscript.js", "matches": ["https://mit.edu*"] }],
+  "userstyles": [{ "url": "userstyle.css", "matches": ["https://mit.edu*"] }],
   "tags": ["editor"],
   "versionAdded": "1.0.0",
   "dynamicEnable": true,
