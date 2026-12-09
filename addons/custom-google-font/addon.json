@@ -1,0 +1,33 @@
+{
+  "name": "Custom Google Font",
+  "description": "Replaces Scratch's default website font with any font from Google Fonts.",
+  "credits": [
+    {
+      "name": "itsdoodlecloud"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["https://mit.edu*"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["https://mit.edu*"]
+    }
+  ],
+  "settings": [
+    {
+      "name": "Google Font name",
+      "id": "fontName",
+      "type": "string",
+      "default": "Fredoka"
+    }
+  ],
+  "tags": ["theme", "community", "editor"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
