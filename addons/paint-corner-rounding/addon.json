@@ -1,0 +1,25 @@
+{
+  "name": "Paint editor corner rounding",
+  "description": "Adds a corner radius (px) input to the vector paint editor to round corners on rectangles and shapes.",
+  "credits": [
+    {
+      "name": "itsdoodlecloud"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["projects"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "userstyle.css",
+      "matches": ["projects"]
+    }
+  ],
+  "tags": ["editor", "costumeEditor"],
+  "versionAdded": "1.0.0",
+  "dynamicEnable": true,
+  "dynamicDisable": true
+}
