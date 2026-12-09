@@ -1,33 +1,10 @@
 {
   "name": "Custom button corner radius",
   "description": "Changes the corner rounding (in pixels) of buttons across the Scratch website and editor.",
-  "credits": [
-    {
-      "name": "itsdoodlecloud"
-    }
-  ],
-  "userscripts": [
-    {
-      "url": "userscript.js",
-      "matches": ["https://mit.edu*"]
-    }
-  ],
-  "userstyles": [
-    {
-      "url": "userstyle.css",
-      "matches": ["https://mit.edu*"]
-    }
-  ],
-  "settings": [
-    {
-      "name": "Corner radius (px)",
-      "id": "radius",
-      "type": "integer",
-      "min": 0,
-      "max": 50,
-      "default": 4
-    }
-  ],
+  "credits": [{ "name": "itsdoodlecloud" }],
+  "userscripts": [{ "url": "userscript.js", "matches": ["https://mit.edu*"] }],
+  "userstyles": [{ "url": "userstyle.css", "matches": ["https://mit.edu*"] }],
+  "settings": [{ "name": "Corner radius (px)", "id": "radius", "type": "integer", "min": 0, "max": 50, "default": 4 }],
   "tags": ["theme", "community", "editor"],
   "versionAdded": "1.0.0",
   "dynamicEnable": true,
