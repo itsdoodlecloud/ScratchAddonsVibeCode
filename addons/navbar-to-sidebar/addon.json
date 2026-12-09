@@ -3,21 +3,19 @@
   "description": "Smoothly converts Scratch's top navigation bar into a collapsible left sidebar.",
   "credits": [
     {
-      "name": "itsdoodlecloud"
+      "name": "YourName"
     }
   ],
   "userscripts": [
     {
       "url": "userscript.js",
-      "matches": ["https://scratch.mit.edu/*"],
-      "excludeMatches": ["projects"]
+      "matches": ["https://mit.edu*"]
     }
   ],
   "userstyles": [
     {
       "url": "userstyle.css",
-      "matches": ["https://mit.edu*"],
-      "excludeMatches": ["projects"]
+      "matches": ["https://mit.edu*"]
     }
   ],
   "settings": [
