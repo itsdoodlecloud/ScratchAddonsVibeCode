@@ -26,6 +26,7 @@ export default async function ({ addon }) {
     bar.innerHTML = "";
     const makeTab = (id, name, color) => {
       const btn = Object.assign(document.createElement("button"), {
+        type: "button",
         className: `sa-folder-tab ${activeId === id ? "active" : ""}`,
         textContent: name,
         onclick: () => { activeId = id; render(); },
@@ -53,6 +54,7 @@ export default async function ({ addon }) {
     folders.forEach((f) => makeTab(f.id, f.name, f.color));
 
     const add = Object.assign(document.createElement("button"), {
+      type: "button",
       className: "sa-folder-add-btn",
       textContent: "+ Folder",
       onclick: () => {
@@ -91,11 +93,9 @@ export default async function ({ addon }) {
   vm.on("targetsUpdate", render);
   vm.runtime.on("PROJECT_LOADED", () => { activeId = "all"; setTimeout(render, 50); });
 
-  while (true) {
-    const wrap = await addon.tab.waitForElement('[class*="gui_blocks-wrapper_"]', { markAsSeen: true });
-    bar = Object.assign(document.createElement("div"), { className: "sa-script-folders-bar" });
-    addon.tab.displayNoneWhileDisabled(bar);
-    wrap.prepend(bar);
-    render();
-  }
+  const wrap = await addon.tab.waitForElement('[class*="gui_blocks-wrapper_"]');
+  bar = Object.assign(document.createElement("div"), { className: "sa-script-folders-bar" });
+  addon.tab.displayNoneWhileDisabled(bar);
+  wrap.prepend(bar);
+  render();
 }
