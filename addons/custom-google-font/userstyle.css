@@ -1,0 +1,13 @@
+body,
+input,
+textarea,
+select,
+button,
+.box,
+.button,
+[class*="gui_"],
+[class*="menu-bar_"],
+[class*="monitor_"],
+.blocklyText {
+  font-family: var(--sa-custom-font), "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
