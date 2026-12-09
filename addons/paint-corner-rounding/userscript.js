@@ -1,5 +1,4 @@
 export default async function ({ addon }) {
-  // Helper to grab the active Paper.js scope from Scratch's paint canvas React fiber
   function getPaperScope() {
     const canvas = document.querySelector('[class*="paint-editor_canvas-container_"] canvas');
     if (!canvas) return null;
@@ -13,7 +12,6 @@ export default async function ({ addon }) {
     return window.paper || null;
   }
 
-  // Rounds all sharp corners of a Paper.js Path by `radius` pixels
   function roundPathCorners(path, radius) {
     if (!path || !path.segments || path.segments.length < 3 || radius <= 0) return;
     const segs = path.segments.map((s) => s.point.clone());
@@ -29,26 +27,18 @@ export default async function ({ addon }) {
       }
       const prev = segs[(i - 1 + n) % n];
       const next = segs[(i + 1) % n];
-
       const v1 = prev.subtract(curr);
       const v2 = next.subtract(curr);
-      const maxR = Math.min(v1.length, v2.length) / 2;
-      const r = Math.min(radius, maxR);
+      const r = Math.min(radius, Math.min(v1.length, v2.length) / 2);
 
-      const p1 = curr.add(v1.normalize(r));
-      const p2 = curr.add(v2.normalize(r));
-
-      path.add(p1);
-      path.quadraticCurveTo(curr, p2);
+      path.add(curr.add(v1.normalize(r)));
+      path.quadraticCurveTo(curr, curr.add(v2.normalize(r)));
     }
     if (closed) path.closePath();
   }
 
-  while (true) {
-    const topBar = await addon.tab.waitForElement('[class*="paint-editor_mode-selector_"]', {
-      markAsSeen: true,
-    });
-
+  const attach = (topBar) => {
+    if (topBar.parentElement?.querySelector(".sa-corner-round-wrap")) return;
     const wrap = Object.assign(document.createElement("div"), { className: "sa-corner-round-wrap" });
     addon.tab.displayNoneWhileDisabled(wrap);
 
@@ -59,7 +49,6 @@ export default async function ({ addon }) {
       max: 200,
       value: 12,
       className: "sa-corner-round-input",
-      title: "Corner radius in pixels",
     });
     const applyBtn = Object.assign(document.createElement("button"), {
       type: "button",
@@ -68,22 +57,20 @@ export default async function ({ addon }) {
     });
 
     input.addEventListener("keydown", (e) => e.stopPropagation());
-
     applyBtn.addEventListener("click", () => {
       const paper = getPaperScope();
       if (!paper?.project) return;
       const r = Math.max(0, Number(input.value) || 0);
-      const selected = paper.project.selectedItems || [];
-
       let changed = false;
-      for (const item of selected) {
+
+      for (const item of paper.project.selectedItems || []) {
         if (item.className === "Path") {
           roundPathCorners(item, r);
           changed = true;
         } else if (item.children) {
-          item.children.forEach((child) => {
-            if (child.className === "Path") {
-              roundPathCorners(child, r);
+          item.children.forEach((c) => {
+            if (c.className === "Path") {
+              roundPathCorners(c, r);
               changed = true;
             }
           });
@@ -92,13 +79,17 @@ export default async function ({ addon }) {
 
       if (changed) {
         paper.view.update();
-        // Trigger Scratch's undo stack / costume commit via synthetic pointerup on canvas
-        const canvas = paper.view.element;
-        canvas?.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+        paper.view.element?.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
       }
     });
 
     wrap.append(label, input, applyBtn);
     topBar.insertAdjacentElement("afterend", wrap);
-  }
+  };
+
+  const tabsContainer = await addon.tab.waitForElement('[class*="react-tabs_react-tabs_"]');
+  new MutationObserver(() => {
+    const topBar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
+    if (topBar) attach(topBar);
+  }).observe(tabsContainer, { childList: true, subtree: true });
 }
