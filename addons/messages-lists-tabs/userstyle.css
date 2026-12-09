@@ -1,0 +1,135 @@
+.sa-custom-tab-selected {
+  background-color: #ffffff !important;
+  color: #4c97ff !important;
+}
+
+.sa-ml-panel {
+  position: absolute;
+  top: 44px;
+  inset-inline: 0;
+  bottom: 0;
+  background: var(--editorDarkMode-primary, #ffffff);
+  color: var(--editorDarkMode-primary-text, #575e75);
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.sa-ml-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sa-ml-header h3 {
+  margin: 0 auto 0 0;
+  font-size: 16px;
+}
+
+.sa-ml-split {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.sa-ml-sidebar {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  padding-right: 12px;
+  overflow-y: auto;
+}
+
+.sa-ml-side-item {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sa-ml-side-item.active {
+  background: #4c97ff;
+  color: #ffffff;
+  border-color: #4c97ff;
+}
+
+.sa-ml-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sa-ml-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sa-ml-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+}
+
+.sa-ml-title {
+  margin-right: auto;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sa-ml-idx {
+  width: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.sa-ml-input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.sa-ml-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: #f2f5f8;
+  color: #575e75;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sa-ml-btn.primary {
+  background: #4c97ff;
+  color: #ffffff;
+  border-color: #4c97ff;
+}
+
+.sa-ml-btn.danger {
+  background: #ff6680;
+  color: #ffffff;
+  border-color: #ff6680;
+}
