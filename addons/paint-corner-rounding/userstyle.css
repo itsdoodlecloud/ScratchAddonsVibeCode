@@ -1,0 +1,38 @@
+.sa-corner-round-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  font: 600 11px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #575e75;
+}
+
+.sa-corner-round-input {
+  width: 44px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.sa-corner-round-btn {
+  height: 22px;
+  padding: 0 8px;
+  background: #4c97ff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sa-corner-round-btn:hover {
+  background: #3b82f6;
+}
