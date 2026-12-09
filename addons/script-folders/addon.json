@@ -1,23 +1,9 @@
 {
   "name": "Sprite script folders",
   "description": "Organize scripts inside each sprite into named, color-coded folders.",
-  "credits": [
-    {
-      "name": "itsdoodlecloud"
-    }
-  ],
-  "userscripts": [
-    {
-      "url": "userscript.js",
-      "matches": ["projects"]
-    }
-  ],
-  "userstyles": [
-    {
-      "url": "userstyle.css",
-      "matches": ["projects"]
-    }
-  ],
+  "credits": [{ "name": "itsdoodlecloud" }],
+  "userscripts": [{ "url": "userscript.js", "matches": ["https://mit.edu*"] }],
+  "userstyles": [{ "url": "userstyle.css", "matches": ["https://mit.edu*"] }],
   "tags": ["editor", "codeEditor"],
   "versionAdded": "1.0.0",
   "dynamicEnable": true,
