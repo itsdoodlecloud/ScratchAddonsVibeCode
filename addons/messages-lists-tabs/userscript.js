@@ -5,7 +5,7 @@ export default async function ({ addon }) {
   let panelEl = null, msgTabEl = null, listTabEl = null;
 
   const getAllMessages = () => {
-    const msgs = new Map(); // id -> { id, name, count }
+    const msgs = new Map();
     for (const target of vm.runtime.targets) {
       for (const v of Object.values(target.variables)) {
         if (v.type === "broadcast_msg") msgs.set(v.id, { id: v.id, name: v.name, count: 0 });
@@ -208,11 +208,11 @@ export default async function ({ addon }) {
     }
   };
 
-  vm.on("targetsUpdate", renderPanel);
-  vm.runtime.on("PROJECT_LOADED", renderPanel);
+  const injectTabs = () => {
+    if (addon.self.disabled) return;
+    const tabList = document.querySelector('[class*="react-tabs_react-tabs__tab-list_"]');
+    if (!tabList || tabList.querySelector(".sa-custom-editor-tab")) return;
 
-  while (true) {
-    const tabList = await addon.tab.waitForElement('[class*="react-tabs_react-tabs__tab-list_"]', { markAsSeen: true });
     const tabsContainer = tabList.parentElement;
 
     const makeTab = (label, id) => {
@@ -232,7 +232,6 @@ export default async function ({ addon }) {
     msgTabEl = makeTab("Messages", "messages");
     listTabEl = makeTab("Lists", "lists");
 
-    // Clicking native Code/Costumes/Sounds tabs closes our custom panel
     tabList.querySelectorAll("li:not(.sa-custom-editor-tab)").forEach((nativeTab) => {
       nativeTab.addEventListener("click", () => {
         activeCustomTab = null;
@@ -245,5 +244,10 @@ addon.tab.displayNoneWhileDisabled(panelEl);
 tabsContainer.style.position = "relative";
 tabsContainer.appendChild(panelEl);
 renderPanel();
-}
+};
+vm.on("targetsUpdate", renderPanel);
+vm.runtime.on("PROJECT_LOADED", renderPanel);
+injectTabs();
+const observer = new MutationObserver(injectTabs);
+observer.observe(document.body, { childList: true, subtree: true });
 }
