@@ -1,0 +1,10 @@
+button:not([style*="border-radius: 50%"]),
+.button,
+a.button,
+input[type="button"],
+input[type="submit"],
+[class*="button_button_"],
+[class*="action-menu_main-button_"],
+[class*="menu-bar_menu-bar-button_"] {
+  border-radius: var(--sa-btn-radius) !important;
+}
