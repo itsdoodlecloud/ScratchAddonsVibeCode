@@ -63,7 +63,8 @@ export default async function ({ addon }) {
       const r = Math.max(0, Number(input.value) || 0);
       let changed = false;
 
-      for (const item of paper.project.selectedItems || []) {
+      const items = paper.project.selectedItems || [];
+      for (const item of items) {
         if (item.className === "Path") {
           roundPathCorners(item, r);
           changed = true;
@@ -88,6 +89,9 @@ export default async function ({ addon }) {
   };
 
   const tabsContainer = await addon.tab.waitForElement('[class*="react-tabs_react-tabs_"]');
+  const initialBar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
+  if (initialBar) attach(initialBar);
+
   new MutationObserver(() => {
     const topBar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
     if (topBar) attach(topBar);
