@@ -85,6 +85,9 @@ export default async function ({ addon }) {
   };
 
   const tabsContainer = await addon.tab.waitForElement('[class*="react-tabs_react-tabs_"]');
+  const initialToolbar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
+  if (initialToolbar) attach(initialToolbar);
+
   new MutationObserver(() => {
     const toolbar = tabsContainer.querySelector('[class*="paint-editor_mode-selector_"]');
     if (toolbar) attach(toolbar);
