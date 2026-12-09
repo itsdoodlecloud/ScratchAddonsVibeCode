@@ -1,0 +1,35 @@
+.sa-script-folders-bar {
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--editorDarkMode-primary, #f9f9f9);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  overflow-x: auto;
+}
+
+.sa-folder-tab, .sa-folder-add-btn {
+  padding: 4px 10px;
+  font: 600 12px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sa-folder-tab {
+  color: #575e75;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-bottom: 3px solid var(--folder-color, transparent);
+}
+
+.sa-folder-tab.active {
+  background: var(--folder-color, #4c97ff);
+  color: #fff;
+  border-color: var(--folder-color, #4c97ff);
+}
+
+.sa-folder-add-btn {
+  color: #4c97ff;
+  background: transparent;
+  border: 1px dashed #4c97ff;
+}
